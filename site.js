@@ -7,7 +7,7 @@ const MELODIA = [
 ];
 const TEMPO = 0.42, TOPO = 70.5, BASE = 53.5, TOTAL = 9;
 const notas = MELODIA.map(([certa, desvio, inicio, dur, vib]) => ({ certa, desvio, p: certa + desvio, inicio, dur, vib }));
-const svg = document.getElementById("rolo"), visor = document.getElementById("visor"), btTocar = document.getElementById("tocar");
+const svg = document.getElementById("rolo"), visor = document.getElementById("visor"), btTocar = document.getElementById("tocar"), luz = document.getElementById("luz");
 const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NS = "http://www.w3.org/2000/svg";
 let W = 0, H = 0, teclaW = 48, cursor = null;
@@ -105,7 +105,7 @@ function soltar() { voz && voz.fim(); voz = null; }
 function parar() {
   if (!tocando) return;
   cancelAnimationFrame(tocando.quadro); tocando.voz.fim(); tocando = null;
-  btTocar.textContent = "Tocar"; btTocar.setAttribute("aria-pressed", "false"); cursor.setAttribute("visibility", "hidden");
+  btTocar.textContent = "Tocar"; btTocar.setAttribute("aria-pressed", "false"); luz.classList.remove("acesa"); cursor.setAttribute("visibility", "hidden");
 }
 function tocar() {
   if (tocando) return parar();
@@ -117,7 +117,7 @@ function tocar() {
     if (n.vib) for (let t = a + .15; t < b; t += .02) v.osc.frequency.setTargetAtTime(hz(n.p + n.vib * Math.min(1, (t - a - .12) / .2) * Math.sin((t - a) * 2 * Math.PI * 5.5)), t, .01);
     v.saida.gain.setTargetAtTime(.5, a, .02); v.saida.gain.setTargetAtTime(0, b - .05, .02);
   }
-  btTocar.textContent = "Parar"; btTocar.setAttribute("aria-pressed", "true"); cursor.setAttribute("visibility", "visible");
+  btTocar.textContent = "Parar"; btTocar.setAttribute("aria-pressed", "true"); luz.classList.add("acesa"); cursor.setAttribute("visibility", "visible");
   tocando = { voz: v, quadro: 0 };
   const andar = () => {
     const t = (ctx.currentTime - t0) / TEMPO; if (t > TOTAL) return parar();
@@ -149,15 +149,42 @@ copiar.addEventListener("click", async () => {
   setTimeout(() => copiar.textContent = "Copiar", 2500);
 });
 
+// topo ganha fundo quando sai da foto
+new IntersectionObserver(([e]) => document.querySelector(".topo").classList.toggle("solto", !e.isIntersecting), { rootMargin: "-90px 0px 0px" }).observe(document.querySelector(".abertura h1"));
+
+// modos do programa, em abas
+const abas = [...document.querySelectorAll("[role=tab]")];
+function abrir(aba, foco) {
+  for (const a of abas) {
+    const sim = a === aba; a.setAttribute("aria-selected", sim); a.tabIndex = sim ? 0 : -1;
+    document.getElementById(a.getAttribute("aria-controls")).hidden = !sim;
+  }
+  if (foco) aba.focus();
+}
+abas.forEach((a, i) => {
+  a.addEventListener("click", () => abrir(a));
+  a.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); abrir(abas[(i + d + abas.length) % abas.length], true);
+  });
+});
+
 // versão atual e novidades, lidas das versões do GitHub
-fetch("https://api.github.com/repos/movemontes/samatune/releases?per_page=5").then(r => r.ok ? r.json() : []).then(vs => {
+fetch("https://api.github.com/repos/movemontes/samatune/releases?per_page=3").then(r => r.ok ? r.json() : []).then(vs => {
   if (!vs.length) return;
   const data = d => new Date(d).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
-  document.getElementById("versao").textContent = `A versão atual é a ${vs[0].tag_name.replace(/^v/, "")}, de ${data(vs[0].published_at)}.`;
-  const lista = document.getElementById("lista");
+  const numero = v => v.tag_name.replace(/^v/, "");
+  document.getElementById("versao").textContent = `A versão atual é a ${numero(vs[0])}, de ${data(vs[0].published_at)}.`;
+  const lista = document.getElementById("lista"), novo = (tag, texto, pai) => { const e = document.createElement(tag); e.textContent = texto; pai.append(e); return e; };
   for (const v of vs) {
-    const bloco = document.createElement("article"), h = document.createElement("h3"), p = document.createElement("p");
-    h.textContent = `Versão ${v.tag_name.replace(/^v/, "")}, ${data(v.published_at)}`; p.textContent = (v.body || "").trim(); bloco.append(h, p); lista.append(bloco);
+    const bloco = document.createElement("article"); let ul = null;
+    novo("h3", `Versão ${numero(v)}`, bloco); novo("time", data(v.published_at), bloco);
+    const corpo = document.createElement("div"); bloco.append(corpo);
+    for (const l of (v.body || "").split(/\r?\n/).map(x => x.trim()).filter(Boolean)) {
+      if (l.startsWith("- ")) novo("li", l.slice(2), ul ||= corpo.appendChild(document.createElement("ul")));
+      else { ul = null; novo("p", l, corpo); }
+    }
+    lista.append(bloco);
   }
   document.getElementById("novidades").hidden = false;
 }).catch(() => {});

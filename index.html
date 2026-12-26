@@ -7,80 +7,95 @@
 <meta name="description" content="Veja cada nota da voz na tela e arraste até afinar. Plugin AU e VST3 e programa para Mac, grátis.">
 <meta property="og:title" content="SamaTune: afinador de voz para Mac">
 <meta property="og:description" content="Veja cada nota da voz na tela e arraste até afinar.">
-<meta property="og:image" content="https://movemontes.github.io/samatune/img/harmony.jpg">
+<meta property="og:image" content="https://movemontes.github.io/samatune/img/capa.jpg">
 <meta property="og:url" content="https://movemontes.github.io/samatune/">
-<meta name="theme-color" content="#23262d">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#04080f">
 <link rel="icon" href="img/icone.svg" type="image/svg+xml">
 <link rel="alternate icon" href="img/icone.png">
 <link rel="apple-touch-icon" href="img/icone.png">
-<link rel="preload" href="fontes/Inter-Light.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/Archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
 </head>
 <body>
 <header class="topo">
-  <a href="#inicio" aria-label="SamaTune, início"><img src="img/samatune-branco.svg" alt="SamaTune" width="190" height="50"></a>
-  <a class="tecla" href="#instalar">Instalar ou atualizar</a>
+  <a class="marca" href="#inicio" aria-label="SamaTune, início"><img src="img/samatune-branco.svg" alt="SamaTune" width="190" height="50"></a>
+  <nav aria-label="Seções"><a href="#experimente">Experimente</a><a href="#modos">Recursos</a><a href="#onde">Onde usar</a></nav>
+  <a class="botao" href="#instalar">Instalar</a>
 </header>
 
 <main>
 <section class="abertura" id="inicio">
+  <picture>
+    <source media="(max-width:800px)" srcset="img/amp-cel.webp" width="1200" height="710">
+    <img src="img/amp.webp" alt="" width="2800" height="1200" fetchpriority="high">
+  </picture>
   <div class="chamada">
     <h1>Afine a voz nota por nota</h1>
-    <p>O SamaTune mostra cada nota cantada na tela. Você arrasta, ouve e deixa no lugar. Funciona como plugin na sua DAW ou como programa no Mac.</p>
+    <p>O SamaTune mostra cada nota cantada na tela. Você arrasta, ouve e deixa no lugar.</p>
+    <div class="acoes"><a class="botao grande" href="#instalar">Instalar no Mac</a><a class="botao grande vazado" href="#experimente">Experimentar aqui</a></div>
+    <p class="miudo">Grátis, em plugin AU, plugin VST3 e programa.</p>
   </div>
+</section>
 
+<section class="experimente" id="experimente">
+  <h2>Pegue uma nota e arraste</h2>
+  <p>É assim que funciona no programa: vermelha está desafinada, azul está no lugar.</p>
   <div class="aparelho">
+    <svg id="rolo" role="group" aria-label="Notas para experimentar: arraste ou use as setas para mudar a altura"></svg>
     <div class="painel">
-      <button class="tecla led" id="tocar" type="button">Tocar</button>
+      <button class="tecla" id="tocar" type="button">Tocar</button>
       <button class="tecla" id="corrigir" type="button">Corrigir</button>
       <button class="tecla" id="desafinar" type="button">Desafinar</button>
       <output class="visor" id="visor" aria-live="polite">Arraste uma nota para cima ou para baixo</output>
+      <i class="luz" id="luz" aria-hidden="true"></i>
     </div>
-    <svg id="rolo" role="group" aria-label="Notas para experimentar: arraste ou use as setas para mudar a altura"></svg>
   </div>
 </section>
 
-<section class="instalar" id="instalar">
+<section class="modos" id="modos">
+  <h2>Um modo para cada parte do trabalho</h2>
+  <div class="abas" role="tablist" aria-label="Modos do SamaTune">
+    <button role="tab" id="aba-afinar" aria-controls="modo-afinar" aria-selected="true" type="button">Afinar</button>
+    <button role="tab" id="aba-tempo" aria-controls="modo-tempo" aria-selected="false" tabindex="-1" type="button">Tempo</button>
+    <button role="tab" id="aba-harmonia" aria-controls="modo-harmonia" aria-selected="false" tabindex="-1" type="button">Harmonia</button>
+    <button role="tab" id="aba-cortar" aria-controls="modo-cortar" aria-selected="false" tabindex="-1" type="button">Cortar</button>
+  </div>
+  <figure role="tabpanel" id="modo-afinar" aria-labelledby="aba-afinar">
+    <img src="img/afinar.webp" alt="Tela do SamaTune com as notas corrigidas em azul" width="2400" height="1371" loading="lazy">
+    <figcaption>Corrija tudo de uma vez e escolha quanto da voz original fica, ou arraste só as notas que incomodam.</figcaption>
+  </figure>
+  <figure role="tabpanel" id="modo-tempo" aria-labelledby="aba-tempo" hidden>
+    <img src="img/tempo.webp" alt="Tela do SamaTune no modo Tempo, com linhas verdes nas batidas" width="2400" height="1371" loading="lazy">
+    <figcaption>As linhas mostram o que está fora da batida. Arraste cada nota ou alinhe todas juntas.</figcaption>
+  </figure>
+  <figure role="tabpanel" id="modo-harmonia" aria-labelledby="aba-harmonia" hidden>
+    <img src="img/harmonia.webp" alt="Tela do SamaTune no modo Harmonia, com uma segunda voz em rosa acima da principal" width="2400" height="1371" loading="lazy">
+    <figcaption>Escolha o tom e o intervalo, e o SamaTune canta até seis vozes a partir da principal.</figcaption>
+  </figure>
+  <figure role="tabpanel" id="modo-cortar" aria-labelledby="aba-cortar" hidden>
+    <img src="img/cortar.webp" alt="Tela do SamaTune com uma linha tracejada mostrando onde a nota vai ser cortada" width="2400" height="1371" loading="lazy">
+    <figcaption>Segure ⌘ e clique na nota para dividir. Na divisa entre duas, o clique junta.</figcaption>
+  </figure>
+</section>
+
+<section class="nota-a-nota">
+  <picture>
+    <source media="(max-width:800px)" srcset="img/mic-cel.webp" width="900" height="938">
+    <img src="img/mic.webp" alt="" width="2400" height="1350" loading="lazy">
+  </picture>
   <div>
-    <h2>Instalar e atualizar é a mesma linha</h2>
-    <p>Para atualizar, repita os passos: a versão nova entra no lugar da antiga. <span id="versao"></span></p>
+    <h2>Cada nota tem o próprio ajuste</h2>
+    <dl>
+      <div><dt>Vibrato</dt><dd>Diminua, aumente ou deixe como foi cantado.</dd></div>
+      <div><dt>Formante</dt><dd>Mude o corpo da voz sem mudar a nota.</dd></div>
+      <div><dt>Volume e sibilantes</dt><dd>Segure um "s" que passou do ponto sem mexer no resto.</dd></div>
+      <div><dt>Transições</dt><dd>Escolha a velocidade de uma nota para a outra, ou desenhe a curva.</dd></div>
+    </dl>
   </div>
-  <ol>
-    <li>Feche o Pro Tools, o Logic ou a DAW que estiver aberta.</li>
-    <li>Abra o Terminal: aperte <kbd>⌘</kbd> <kbd>espaço</kbd>, digite <b>Terminal</b> e aperte Enter.</li>
-    <li>Copie a linha abaixo, cole no Terminal e aperte Enter.
-      <div class="linha">
-        <code id="comando">curl -fsSL https://movemontes.github.io/samatune/instalar.sh | bash</code>
-        <button class="tecla" id="copiar" type="button">Copiar</button>
-      </div>
-    </li>
-    <li>Quando aparecer <b>Pronto!</b>, abra a DAW.</li>
-  </ol>
-  <details>
-    <summary>Prefiro baixar o arquivo</summary>
-    <p><a href="https://github.com/movemontes/samatune/releases/latest/download/SamaTune-Mac.zip">Baixar SamaTune-Mac.zip</a> (cerca de 30 MB). Descompacte e siga o LEIA-ME. Não copie os plugins na mão: o macOS bloqueia plugins baixados pelo navegador, e é o instalador que resolve isso.</p>
-  </details>
-  <p class="requisitos">macOS 11 ou mais novo, em Mac Intel ou com chip Apple. Também abre em DAWs rodando em Rosetta.</p>
 </section>
 
-<section class="recursos">
-  <figure>
-    <img src="img/harmony.jpg" alt="Tela do SamaTune no modo Harmonia, com uma segunda voz em rosa acima da voz principal" width="1400" height="800" loading="lazy">
-    <figcaption><h2>Crie vozes de harmonia</h2><p>Escolha o tom e o intervalo, e o SamaTune canta até seis vozes a partir da principal. Cada uma tem volume, pan e formante.</p></figcaption>
-  </figure>
-  <figure>
-    <img src="img/timing.jpg" alt="Tela do SamaTune no modo Tempo, com linhas verdes nas batidas" width="1400" height="800" loading="lazy">
-    <figcaption><h2>Ponha a voz no tempo</h2><p>As linhas mostram o que está fora da batida. Arraste cada nota ou alinhe todas de uma vez.</p></figcaption>
-  </figure>
-  <dl>
-    <div><dt>Corte onde quiser</dt><dd>Segure ⌘ e clique na nota para dividir. Na divisa entre duas, o clique junta.</dd></div>
-    <div><dt>Desenhe a curva</dt><dd>Ponha pontos na tela e o SamaTune faz a transição entre eles.</dd></div>
-    <div><dt>Cuide de cada nota</dt><dd>Vibrato, formante, volume, ataque e sibilantes têm controle próprio.</dd></div>
-    <div><dt>Volte atrás</dt><dd>O histórico guarda cada edição, e A/B compara com a gravação original.</dd></div>
-  </dl>
-</section>
-
-<section class="daws">
+<section class="onde" id="onde">
   <h2>Onde usar</h2>
   <dl>
     <div><dt>Logic e outras DAWs</dt><dd>Coloque o SamaTune como efeito na faixa de voz, em AU ou VST3.</dd></div>
@@ -89,13 +104,40 @@
   </dl>
 </section>
 
+<section class="instalar" id="instalar">
+  <div class="cabeca">
+    <h2>Instalar é colar uma linha</h2>
+    <p>Para atualizar, repita os passos: a versão nova entra no lugar da antiga. <span id="versao"></span></p>
+  </div>
+  <div class="linha">
+    <code id="comando">curl -fsSL https://movemontes.github.io/samatune/instalar.sh | bash</code>
+    <button class="botao" id="copiar" type="button">Copiar</button>
+  </div>
+  <ol>
+    <li>Feche o Pro Tools, o Logic ou a DAW que estiver aberta.</li>
+    <li>Abra o Terminal: aperte <kbd>⌘</kbd> <kbd>espaço</kbd>, digite <b>Terminal</b> e aperte Enter.</li>
+    <li>Copie a linha acima, cole no Terminal e aperte Enter.</li>
+    <li>Quando aparecer <b>Pronto!</b>, abra a DAW.</li>
+  </ol>
+  <div class="resto">
+    <p>macOS 11 ou mais novo, em Mac Intel ou com chip Apple. Também abre em DAWs rodando em Rosetta.</p>
+    <details>
+      <summary>Prefiro baixar o arquivo</summary>
+      <p><a href="https://github.com/movemontes/samatune/releases/latest/download/SamaTune-Mac.zip">Baixar SamaTune-Mac.zip</a> (cerca de 30 MB). Descompacte e siga o LEIA-ME. Não copie os plugins na mão: o macOS bloqueia plugins baixados pelo navegador, e é o instalador que resolve isso.</p>
+    </details>
+  </div>
+</section>
+
 <section class="novidades" id="novidades" hidden>
   <h2>Novidades</h2>
   <div id="lista"></div>
 </section>
 </main>
 
-<footer><img src="img/sama-branco.svg" alt="Sama" width="105" height="46" loading="lazy"><p>SamaTune é grátis. Seu áudio fica no seu Mac.</p><a href="https://github.com/movemontes/samatune/releases">Todas as versões</a></footer>
+<footer>
+  <img class="placa" src="img/placa.webp" alt="" width="2200" height="943" loading="lazy">
+  <div><img src="img/sama-branco.svg" alt="Sama" width="105" height="46"><p>O SamaTune é um plugin da Sama. Seu áudio fica no seu Mac.</p><a href="https://github.com/movemontes/samatune/releases">Todas as versões</a></div>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>
