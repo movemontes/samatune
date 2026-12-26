@@ -40,7 +40,7 @@
 
 <section class="experimente" id="experimente">
   <h2>Pegue uma nota e arraste</h2>
-  <p>É assim que funciona no programa: vermelha está desafinada, azul está no lugar.</p>
+  <p>É assim que funciona no programa: vermelha está desafinada, turquesa está no lugar.</p>
   <div class="aparelho">
     <svg id="rolo" role="group" aria-label="Notas para experimentar: arraste ou use as setas para mudar a altura"></svg>
     <div class="painel">
@@ -57,24 +57,29 @@
   <h2>Um modo para cada parte do trabalho</h2>
   <div class="abas" role="tablist" aria-label="Modos do SamaTune">
     <button role="tab" id="aba-afinar" aria-controls="modo-afinar" aria-selected="true" type="button">Afinar</button>
+    <button role="tab" id="aba-musica" aria-controls="modo-musica" aria-selected="false" tabindex="-1" type="button">Música</button>
     <button role="tab" id="aba-tempo" aria-controls="modo-tempo" aria-selected="false" tabindex="-1" type="button">Tempo</button>
     <button role="tab" id="aba-harmonia" aria-controls="modo-harmonia" aria-selected="false" tabindex="-1" type="button">Harmonia</button>
-    <button role="tab" id="aba-cortar" aria-controls="modo-cortar" aria-selected="false" tabindex="-1" type="button">Cortar</button>
+    <button role="tab" id="aba-cortar" aria-controls="modo-cortar" aria-selected="false" tabindex="-1" type="button">Corte</button>
   </div>
   <figure role="tabpanel" id="modo-afinar" aria-labelledby="aba-afinar">
-    <img src="img/afinar.webp" alt="Tela do SamaTune com as notas corrigidas em azul" width="2400" height="1371" loading="lazy">
+    <img src="img/afinar.webp?v=7" alt="Tela do SamaTune com as notas corrigidas em turquesa" width="2400" height="1371" loading="lazy">
     <figcaption>Corrija tudo de uma vez e escolha quanto da voz original fica, ou arraste só as notas que incomodam.</figcaption>
   </figure>
+  <figure role="tabpanel" id="modo-musica" aria-labelledby="aba-musica" hidden>
+    <img src="img/musica.webp?v=7" alt="Tela do SamaTune com os acordes da música no alto e duas notas fora do acorde, com o lugar sugerido tracejado" width="2400" height="1371" loading="lazy">
+    <figcaption>O SamaTune ouve o instrumental, mostra os acordes e aponta as notas que não combinam. Você encaixa ou deixa.</figcaption>
+  </figure>
   <figure role="tabpanel" id="modo-tempo" aria-labelledby="aba-tempo" hidden>
-    <img src="img/tempo.webp" alt="Tela do SamaTune no modo Tempo, com linhas verdes nas batidas" width="2400" height="1371" loading="lazy">
+    <img src="img/tempo.webp?v=7" alt="Tela do SamaTune no modo Tempo, com linhas verdes nas batidas" width="2400" height="1371" loading="lazy">
     <figcaption>As linhas mostram o que está fora da batida. Arraste cada nota ou alinhe todas juntas.</figcaption>
   </figure>
   <figure role="tabpanel" id="modo-harmonia" aria-labelledby="aba-harmonia" hidden>
-    <img src="img/harmonia.webp" alt="Tela do SamaTune no modo Harmonia, com uma segunda voz em rosa acima da principal" width="2400" height="1371" loading="lazy">
+    <img src="img/harmonia.webp?v=7" alt="Tela do SamaTune no modo Harmonia, com uma segunda voz em rosa acima da principal" width="2400" height="1371" loading="lazy">
     <figcaption>Escolha o tom e o intervalo, e o SamaTune canta até seis vozes a partir da principal.</figcaption>
   </figure>
   <figure role="tabpanel" id="modo-cortar" aria-labelledby="aba-cortar" hidden>
-    <img src="img/cortar.webp" alt="Tela do SamaTune com uma linha tracejada mostrando onde a nota vai ser cortada" width="2400" height="1371" loading="lazy">
+    <img src="img/cortar.webp?v=7" alt="Tela do SamaTune com uma linha tracejada mostrando onde a nota vai ser cortada" width="2400" height="1371" loading="lazy">
     <figcaption>Segure ⌘ e clique na nota para dividir. Na divisa entre duas, o clique junta.</figcaption>
   </figure>
 </section>
@@ -107,7 +112,7 @@
 <section class="instalar" id="instalar">
   <div class="cabeca">
     <h2>Instalar é colar uma linha</h2>
-    <p>Para atualizar, repita os passos: a versão nova entra no lugar da antiga. <span id="versao"></span></p>
+    <p>Só na primeira vez. Depois, o próprio SamaTune avisa quando sai versão nova, e é só clicar em Atualizar. Tem uma versão anterior à 0.7.0? Cole a linha mais uma vez. <span id="versao"></span></p>
   </div>
   <div class="linha">
     <code id="comando">curl -fsSL https://movemontes.github.io/samatune/instalar.sh | bash</code>
